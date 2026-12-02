@@ -17,8 +17,8 @@ export class CalendarioCarreras {
         console.log("carrera " + carrera.Nombre + " añadida")
         return true;
     }
+    
     consultarListadoCarreras() {
-
         let arrCarreras = [[], []];
         let carrera = []
         this.#carreras.forEach((ca, i) => {

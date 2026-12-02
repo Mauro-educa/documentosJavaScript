@@ -7,14 +7,14 @@ p{
    padding-top: 10px;
     border:solid,black;
 }
-input{
+/* input{
     visibility: hidden;
     border:solid,black;
 }
 label{
     display: none;
     border:solid,red;
-}
+} */
 
 li a {
   color: #1d29d8;
@@ -29,4 +29,49 @@ li + a{
 
 li > a{
       border:solid,rgb(255, 0, 0);
+}
+li ~ a{
+      border:solid,rgb(72, 156, 46);
+}
+a[title]{
+      color:green;
+}
+
+a[href*="google"]{
+      color:rgb(103, 0, 129);
+}
+a[href*="google"]{
+      color:rgb(103, 0, 129);
+}
+a[href^="goo"]{
+      color:rgb(211, 114, 235);
+}
+a[href$="a"]{
+      color:rgb(9, 31, 17);
+}
+
+
+input[type="radio"]:checked {
+  border: 6px solid blue;
+}
+label:not(#nombre){
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+li:nth-child(5){
+    color:rgb(118, 17, 17);
+}
+li:nth-child(even){
+    color:rgb(250, 17, 17);
+}
+li:nth-child(odd){
+    color:rgb(122, 17, 250);
+}
+
+li:nth-last-child(2){
+    color:rgb(0, 255, 89);
+}
+
+li:nth-of-type(2){
+    color:rgb(217, 0, 255);
 }

@@ -3,9 +3,14 @@
 
 <head>
     <link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+    <!-- <script type="module" src="main.js" defer></script> -->
 </head>
 
-<body>
+
+<body onload="f()">
+    <img name="uno">
+    <img name="dos">
     <span>hola</span><span>laura</span>
     <p>adiós</p>
     <p>buenas noches</p>
@@ -19,20 +24,30 @@
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
     <form action="" method="get">
-        <label>nombre:</label>
-        <input type="text" name="nombre" size="40">
+        <label for="nombre" id="nombre">nombre:
+            <input type="text" id="nombre" name="nombre" size="40">
+        </label>
 
-        <section> año de nacimiento:</section>
-        <input type="number" name="nacido" min="1900">
 
-        sexo:
-        <input type="radio" name="hm" value="h"> Hombre
-        <input type="radio" name="hm" value="m"> Mujer
+        <label for="nacido" id="nacido"> año de nacimiento:
+            <input type="number" id="nacido" name="nacido" min="1900">
+        </label>
 
-        <input type="submit" value="enviar">
+
+        <p>Sexo:</p>
+        <label for="hombre">
+            <input type="radio" name="hm" id="hombre" value="h" i="hm"> Hombre
+        </label>
+        <label for="mujer">
+            <input type="radio" name="hm" id="mujer" value="m" i="hm"> Mujer
+        </label>
+
+
+
+        <input type="submit" value="enviar" id="enviar">
         <input type="reset">
 
-        <input type="file" name="file">
+        <input type="file" name="file" id="archivo">
     </form>
 
     <ul>
@@ -46,8 +61,53 @@
             <a href="https://aulavirtual.educa.jcyl.es/" target="_blank">educa</a>
         </li>
         <a href="https://aulavirtual.educa.jcyl.es/" target="_blank">educa</a>
+        <a href="https://aulavirtual.educa.jcyl.es/" target="_blank" title="texto">con title</a>
+        <a href="https://educa.jcyl.es/" target="_blank">con enlace https://educa.jcyl.es/</a>
+        <a href="https://google.es/" target="_blank">con enlace "https://google.es/"</a>
+        <a href="google" target="_blank">con enlace "google"</a>
+        <a href="casa" target="_blank">con enlace "casa"</a>
+
     </ul>
+    <ul>
+        <li>
+            <p>educa</p>
+        </li>
+        <li>
+            <p>educa</p>
+        </li>
+        <li>
+            <p>educa</p>
+        </li>
+        <li>
+            <p>educa</p>
+        </li>
+        <li>
+            <p>educa</p>
+        </li>
+        <li>
+            <p>educa</p>
+        </li>
+        <li>
+            <p>educa</p>
+        </li>
+
+    </ul>
+
 </body>
+<script defer>
+    function f() {
+        document.images["uno"].src = "1.jpeg";
+        document.images["dos"].src = "2.jpg";
+
+
+    }
+    f();
+    let imagenes = document.getElementsByTagName("img");
+    for (let i = 0; i < imagenes.length; i++) {
+        alert(imagenes[i].name);
+    }
+
+</script>
 
 </html>
 <!-- mclibre.org -->
