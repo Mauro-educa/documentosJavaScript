@@ -95,6 +95,13 @@
 
 </body>
 <script defer>
+    const e1 = document.getElementsByName("nombre");
+    console.log(`${e1[0].nodeName} ${e1[0].nodeType}`);
+    console.log(`${e1[0].type} ${e1[0].value}`);
+    const e2 = document.getElementsById("d1");
+    console.log(`${e1.firstChild.nodeName} ${e1.firstChild.nodeType}`);
+    console.log(`${e1.firstChild.nodeValue}`);
+
     function f() {
         document.images["uno"].src = "1.jpeg";
         document.images["dos"].src = "2.jpg";

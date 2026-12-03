@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+    <!-- <script type="module" src="main.js" defer></script> -->
+</head>
+
+<body onload="f()">
+    <img name="uno">
+    <img name="dos">
+    <form name="fo" action="#">
+        <input name="nombre" type="text" value="Pepe">
+        <input type="submit" value="enviar">
+    </form>
+    <div id="d1"> lorem ipsum blabla</div>
+    <ul>
+        <li>uno</li>
+        <li class="a">dos</li>
+        <li class="a">tres</li>
+    </ul>
+
+    <script defer>
+        const e1 = document.getElementsByName("nombre");//capturamos el array de elementos al ser "elements"
+        console.log(`${e1[0].nodeName} ${e1[0].nodeType}`);//
+        console.log(`${e1[0].type} ${e1[0].value}`);
+        const e2 = document.getElementById("d1");
+        console.log(`${e2.firstChild.nodeName} ${e2.firstChild.nodeType}`);//3 es que es text
+        console.log(`${e2.firstChild.nodeValue}`);
+
+
+        let d1=document.querySelectorAll("*");
+        console.log(`${d1[0].nodeName}`);
+        console.log(`${d1[1].nodeName}`);//
+        let d2=document.querySelector("#d1");//nodo con el id "d1"
+        console.log(`${d2.nodeName}`);//DIV
+        let d3=document.querySelectorAll("div");//los nodos "div"
+        console.log(`${d3[0].id}`);//d1
+        let d4=document.querySelectorAll(".a");//anodos class="a"
+        for(const e of d4){//LI dos
+            console.log(`${e.nodeName}${e.firstChild.nodeValue}`);//LI tres
+        }
+        function f() {
+            document.images["uno"].src = "1.jpeg";
+            document.images["dos"].src = "2.jpg";
+        }
+        let imagenes = document.getElementsByTagName("img");
+        for (let i = 0; i < imagenes.length; i++) {
+            alert(imagenes[i].name);
+        }
+
+    </script>
+</body>
+
+</html>
+<!-- mclibre.org -->

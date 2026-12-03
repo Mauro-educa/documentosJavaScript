@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+    <!-- <script type="module" src="main.js" defer></script> -->
+</head>
+
+<body>
+    <div id="id0">
+        esto es un contenedor
+        <a href="http://uno.com">uno</a>
+        <div id="id1">esto es un bloque
+            <a href="http://dos.com">dos</a>
+            <input name="prueba1">
+            <input name="prueba2">
+        </div>
+
+    </div>
+    <script>
+        const divTI = document.querySelectorAll("div");
+
+        for (const e of divTI) {//LI dos
+            console.log(`${e.firstChild.nodeValue}${e.id}`);
+        }
+        const urlA = document.querySelectorAll("a");
+
+        for (const e of urlA) {
+            console.log(`${e.href}`);
+        }
+        function verNodos(nodo) {
+            const nodos = document.querySelectorAll(nodo);
+            for (const e of nodos) {
+                console.log(`${e.nodeName}${e.firstChild.nodeValue}`);
+            }
+        }
+        verNodos("div");
+
+    </script>
+</body>
+
+</html>
+<!-- mclibre.org -->
