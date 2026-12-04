@@ -12,6 +12,15 @@ export class Carrera {
         this.#barrio = barrio;
         this.#fechaIndicada = fechaIndicada;
         this.#fechaAsignada = fechaIndicada;
+        if (fechaIndicada == "") {
+            let fecha = new Date();
+            let diasDelMes = new Date(fecha.getFullYear(), fecha.getMonth(), 0);
+            let ultimoDia = new Date(fecha.getFullYear(), fecha.getMonth(), diasDelMes);
+            do {
+                ultimoDia = new Date(fecha.getFullYear(), fecha.getMonth(), diasDelMes--);
+                this.#fechaAsignada = ultimoDia;
+            } while (ultimoDia.getDay() != 6)
+        }
         for (let i = 0; i < 4; i++) {
             let arr = new Array();
             this.#mapa.push(arr);
@@ -30,10 +39,10 @@ export class Carrera {
         } else if (this.#equipos.some(eq => eq.Piloto1 == equipo.Piloto1) || this.#equipos.some(eq => eq.Piloto2 == equipo.Piloto2)) {
             console.log("el piloto no puede participar en dos carreras a la vez");
         }
-        else if (this.#equipos.some(eq => eq.Estrellas > 4)) {
+        else if (equipo.Estrellas > 4) {
             console.log("el quipo no puede participar con 5 estrellas");
         }
-        else if (this.#equipos.some(eq => eq.Piloto1.Especialidad == eq.Piloto2.Especialidad)) {
+        else if (equipo.Especialidad == equipo.Especialidad) {
             console.log("el quipo no puede tener 2 pilotos con la misma especialidad");
         }
         else {

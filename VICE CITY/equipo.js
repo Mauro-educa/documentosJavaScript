@@ -27,16 +27,15 @@ export class Equipo {
         return this.#estrellas;
     }
     calcularNombreClave() {
-        let nombre1 = this.#piloto1.Nombre.split(" ")
-            .map((n) => n[0].toUpperCase()).join("");
-        let apellidos1 = this.#piloto1.Apellidos.split(" ")
-            .map((n) => n[0].toUpperCase()).join("");
-
-        let nombre2 = this.#piloto2.Nombre.split(" ")
-            .map((n) => n[0].toUpperCase()).join("");
-        let apellidos2 = this.#piloto2.Apellidos.split(" ")
-            .map((n) => n[0].toUpperCase()).join("");
-        return nombre1 + apellidos1 + "&" + nombre2 + apellidos2;
+        let nombreClave = this.#piloto1.Nombre.split(" ")
+            .map((n) => n[0].toUpperCase()).join("") +
+            this.#piloto1.Apellidos.split(" ")
+                .map((n) => n[0].toUpperCase()).join("") + "&" +
+            this.#piloto2.Nombre.split(" ")
+                .map((n) => n[0].toUpperCase()).join("") +
+            this.#piloto2.Apellidos.split(" ")
+                .map((n) => n[0].toUpperCase()).join("");
+        return nombreClave;
     }
 
     calcularMatricula() {
@@ -71,7 +70,7 @@ export class Equipo {
     premioNeto() {
         let dineroFinal = 0;
         if (this.#premios != null) {
-            this.#premios.forEach(prem => prem > 5000 ? dineroFinal += prem - prem * 0.2 : dineroFinal += prem);
+            this.#premios.forEach(prem => prem > 5000 ? dineroFinal +=  prem * 0.8 : dineroFinal += prem);
         }
         return dineroFinal;
     }
