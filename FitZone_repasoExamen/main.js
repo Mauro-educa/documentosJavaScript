@@ -13,3 +13,4 @@ let entrenador1 = new Entrenador("Ana", "López", "12345678Z", "600-000-000", ["
 
 document.getElementById("salida1").innerHTML = socio1.reservarClase(1);
 document.getElementById("salida2").innerHTML = entrenador1.valorarSesion(1, 8);
+//

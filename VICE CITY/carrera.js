@@ -14,8 +14,11 @@ export class Carrera {
         this.#fechaAsignada = fechaIndicada;
         if (fechaIndicada == "") {
             let fecha = new Date();
-            let diasDelMes = new Date(fecha.getFullYear(), fecha.getMonth(), 0);
+            let mesActual = new Date(fecha.getFullYear(), fecha.getMonth(), 0);
+            console.log(mesActual.getDate());
+            let diasDelMes = mesActual.getDate();
             let ultimoDia = new Date(fecha.getFullYear(), fecha.getMonth(), diasDelMes);
+            console.log(ultimoDia);
             do {
                 ultimoDia = new Date(fecha.getFullYear(), fecha.getMonth(), diasDelMes--);
                 this.#fechaAsignada = ultimoDia;
