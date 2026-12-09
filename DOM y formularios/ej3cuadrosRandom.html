@@ -8,7 +8,7 @@
 </head>
 
 <body>
-    <div id="prinipal" style="border:solid 1px black;
+    <div id="principal" style="border:solid 1px black;
      height:300px;width: 700px; margin:0 auto;background:orange;">
         esto es un contenedor
     </div>
@@ -17,17 +17,38 @@
             "anuncio 1", "anuncio 2", "anuncio 3", "anuncio 4", "anuncio 5", "anuncio 6",
         ]
         let ul = document.createElement('ul');
-        const fragment = new DocumentFragment();
 
-        listaPublicidad.forEach((anuncio) => {
-            let l = document.createElement('li');
-            l.textContent = enlace;
-            // a.href = enlace;
-            fragment.appendChild(l);
-        })
-         ul.appendChild(fragment);
-        const donde = document.querySelector("#principal")
-         donde.appendChild(ul);
+        const fragment = new DocumentFragment();
+        const intervalo = setInterval(() => {
+            console.log("cada segundo");
+            ul.remove();
+            ul = document.createElement('ul');
+
+
+            listaPublicidad.forEach((anuncio) => {
+                const l = document.createElement('li');
+                l.textContent = anuncio;
+                fragment.appendChild(l);
+
+                let estilo = "";
+                let x = Math.floor(Math.random() * 100);
+                let y = Math.floor(Math.random() * 500);
+                let r = Math.floor(Math.random() * 255);
+                let g = Math.floor(Math.random() * 255);
+                let b = Math.floor(Math.random() * 255);
+
+                estilo += `background-color:rgb(${r},${g},${b});  width: 100px; position: relative;
+                            top: ${x}px;   
+                            left: ${y}px; 
+                            border:2px, solid black;`;
+                l.setAttribute("style", estilo);
+            })
+            ul.appendChild(fragment);
+            const donde = document.querySelector("#principal")
+            donde.appendChild(ul);
+
+        }, 1000);
+
     </script>
 </body>
 
