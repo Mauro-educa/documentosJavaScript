@@ -30,8 +30,13 @@
             console.log(`${e.href}`);
         }
         function verNodos(nodo) {
+
+            if(n.nodeType===Node.ELEMENT_NODE){
+                console.log(`${nodo.nodeName}`)
+            }
             const nodos = document.querySelectorAll(nodo);
             for (const e of nodos) {
+                if(e.nodeType)
                 console.log(`${e.nodeName}${e.firstChild.nodeValue}`);
             }
         }

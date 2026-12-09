@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+    <!-- <script type="module" src="main.js" defer></script> -->
+</head>
+
+<body>
+    <div id="prinipal" style="border:solid 1px black;
+     height:300px;width: 700px; margin:0 auto;background:orange;">
+        esto es un contenedor
+    </div>
+    <script>
+        const listaPublicidad = [
+            "anuncio 1", "anuncio 2", "anuncio 3", "anuncio 4", "anuncio 5", "anuncio 6",
+        ]
+        let ul = document.createElement('ul');
+        const fragment = new DocumentFragment();
+
+        listaPublicidad.forEach((anuncio) => {
+            let l = document.createElement('li');
+            l.textContent = enlace;
+            // a.href = enlace;
+            fragment.appendChild(l);
+        })
+         ul.appendChild(fragment);
+        const donde = document.querySelector("#principal")
+         donde.appendChild(ul);
+    </script>
+</body>
+
+</html>
+<!-- mclibre.org -->
