@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+    <!-- <script type="module" src="main.js" defer></script> -->
+</head>
+
+<body>
+    <div id="id0" style="border:solid 1px black">
+        esto es un contenedor
+    </div>
+    <a> </a>
+    <img>
+
+    </div>
+    <ol id="listaColores"></ol>
+    <script>
+        // const donde = document.querySelector("#id0");
+        // const e1 = document.createElement("div");
+        // e1.innerHTML = "<strong>prueba 1 append</strong>";
+        // donde.append(e1);//DENTRO DE DIV PERO DESPUÉS QUE SUS HIJOS
+
+        // const e2 = document.createElement("div");
+        // e2.innerHTML = "<strong>prueba 2 prepend</strong>";
+        // donde.prepend(e2);//DENTRO DE DIV PERO ANTES QUE SUS HIJOS
+
+        // const e3 = document.createElement("div");
+        // e3.innerHTML = "<strong>prueba 3 before</strong>";
+        // donde.before(e3);//FUERA DE DIV PERO DESPUÉS   
+
+        // const e4 = document.createElement("div");
+        // e4.innerHTML = "<strong>prueba 4 after</strong>";
+        // donde.after(e4);//FUERA DE DIV PERO DESPUES
+
+        // const eText = document.createTextNode("HOLAA");
+        // eText.innerHTML = "<strong>EEEE</strong>";
+        // donde.after(eText);
+
+        // const d = document.querySelector("#id0");
+        // const copiaProfunda = d.cloneNode(true);//copia atributos y subnodos
+        // d.after(copiaProfunda);
+        // const copiaSuperficial = d.cloneNode(false);//copia solo el nodo
+        // d.after(copiaSuperficial);
+        // d.remove();
+        // console.log(copiaProfunda.outerHTML);
+        // console.log(copiaSuperficial.outerHTML);
+
+
+        // const r = document.querySelector("a");
+        // r.href = "https://www.google.es";
+        // console.log(r.href);
+        // console.log(r.getAttribute('href'));
+        // r.setAttribute("href", "www.bing.com");
+        // console.log(r.href);
+        // console.log(r.getAttribute("href"));
+
+        const colores = ["verde", "azul", "rojo"];
+        let i = 1;
+        const fragment = new DocumentFragment();
+        colores.forEach(function (color) {
+            let l = document.createElement('li');
+            l.value = i++ * 10;
+            l.innerHTML = color;
+            fragment.appendChild(l);
+        })
+        const lista = document.querySelector('#listaColores');
+        lista.appendChild(fragment);
+    </script>
+</body>
+
+</html>
+<!-- mclibre.org -->
