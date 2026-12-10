@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+    <!-- <script type="module" src="main.js" defer></script> -->
+</head>
+
+<body>
+    <div id="id0" style="border:solid 1px black">
+        <p>párrafo 1
+        </p>
+        <p>párrafo 2
+        </p>
+        <p>párrafo 3
+        </p>
+        <p>párrafo 4
+        </p>
+        <p>párrafo 5
+        </p>
+        <p>párrafo 6
+        </p>
+        <p>párrafo 7
+        </p>
+        <a>
+            a 1
+        </a>
+        <a>
+            a 2
+        </a> <a>
+            a 1
+        </a>
+        <a>
+            a 2
+        </a> <a>
+            a 1
+        </a>
+        <a>
+            a 2
+        </a> <a>
+            a 1
+        </a>
+        <a>
+            a 2
+        </a> <a>
+            a 1
+        </a>
+        <a>
+            a 2
+        </a> <a>
+            a 1
+        </a>
+        <a>
+            a 2
+        </a> <a>
+            a 1
+        </a>
+        <a>
+            a 2
+        </a>
+    </div>
+    <script>
+
+
+        let parrafo = document.getElementsByTagName("p");
+        let tramo = document.getElementsByTagName("a");
+        if (parrafo.length > tramo.length) {
+            alert("hay más <p> " + parrafo.length);
+        } else {
+            alert("hay más <a> " + tramo.length);
+        }
+        console.log(parrafo.length);
+        console.log(tramo.length);
+
+        let todasEtiquetas = document.querySelectorAll("*");
+        let etiquetaMasRepetida = "";
+        let mapApariciones = new Map();
+        todasEtiquetas.forEach(element => {
+            if (mapApariciones.includes(element)) {
+                mapApariciones.get(element);
+            } else {
+                mapApariciones[element.tagName] = 1;
+            }
+        });
+        let elMasRepetido = "";
+        let mayor = 0;
+        mapApariciones.forEach((elemento, i) => {
+            if (elemento > mayor) {
+                mayor = elemento;
+                 elMasRepetido = i;
+
+            }
+        }
+        );
+        alert(`hay más ${elMasRepetido}` + mayor);
+    </script>
+</body>
+
+</html>
