@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <h1></h1>
+    <p onclick="cambiarParrafo(this)">primer párrafo</p>
+    <p onclick="cambiarParrafo(this)">segundo párrafo</p>
+    <p onclick="cambiarParrafo(this)">tercer párrafo</p>
+    <p onclick="cambiarParrafo(this)">cuarto párrafo</p>
+    <p onclick="cambiarParrafo(this)">quinto párrafo</p>
+
+    <script>
+        function cambiarParrafo(parrafo) {
+            
+            let elementoAnterior = parrafo.previousElementSibling;
+            let elementoPosterior = parrafo.nextElementSibling;
+            elementoAnterior.textContent = parrafo.textContent;
+            elementoPosterior.textContent = parrafo.textContent;
+        }
+    </script>
+</body>
+
+</html>

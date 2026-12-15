@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+</head>
+
+<body>
+    <h1></h1>
+    <p class="claseAzul" onclick="cambiarParrafo(this)">primer párrafo</p>
+    <p class="claseArial" onclick="cambiarParrafo(this)">segundo párrafo</p>
+    <p class="claseSize" onclick="cambiarParrafo(this)">tercer párrafo</p>
+    <p class="claseTexto" onclick="cambiarParrafo(this)">cuarto párrafo</p>
+    <div>
+        <p id="ultimoP">quinto párrafo</p>
+        <button onclick="vaciarClases()">borrar</button>
+    </div>
+
+    <style>
+        .claseAzul {
+            color: blue;
+        }
+
+        .claseArial {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .claseSize {
+            font-size: 28px;
+        }
+
+        .claseTexto {
+            text-decoration: underline;
+        }
+
+        .claseQuitar {
+            text-decoration: none;
+        }
+    </style>
+    <script>
+        function cambiarParrafo(parrafo) {
+            // let clase = parrafo.className;
+            // document.getElementById("ultimoP").className=parrafo.className;
+            document.getElementById("ultimoP").classList.add(parrafo.className);
+        }
+        function vaciarClases() {
+            let listaClases = document.getElementById("ultimoP").classList;
+            listaClases.forEach(element => {
+                document.getElementById("ultimoP").classList.remove(element);
+
+            });
+        }
+    </script>
+</body>
+
+</html>
