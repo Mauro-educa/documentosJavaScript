@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <ul>
+        <li id="li1">pulsa aquí</li>
+        <li id="li2">pulsa aquí segundo li</li>
+    </ul>
+
+</body>
+<script>
+
+    document.addEventListener('click', function (event) {
+        const l = document.createElement('span');
+        l.textContent = "*";
+        let estilo = "";
+        let x = event.clientX;
+        let y = event.clientY;
+
+        estilo += ` position: relative;
+                            top: ${y}px;   
+                            left: ${x}px; 
+                           `;
+        l.setAttribute("style", estilo);
+
+        document.querySelector("body").appendChild(l);
+    });
+
+    document.addEventListener('mousemove', function (event) {
+        const l = document.createElement('div');
+        let estilo = "";
+        let x = event.clientX;
+        let y = event.clientY;
+
+        estilo = `
+        position: relative;
+        top: ${y}px;   
+        left: ${x}px; 
+        width:100px;
+        heith=100px;  `;
+        l.setAttribute("src", "arbol.png");
+        l.setAttribute("style", estilo);
+
+        document.querySelector("body").appendChild(l);
+    });
+</script>
+
+</html>

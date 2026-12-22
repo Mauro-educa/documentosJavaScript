@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <header>
+
+    </header>
+    <main>
+        <div id="arbol-box">
+            <svg width="240" height="500" viewBox="0 0 300 380">
+                <rect x="100" y="210" width="100" height="200" fill="#78350f" />
+                <polygon class="parte-arbol" points="150,0 10,150 300,150" />
+                <polygon class="parte-arbol" points="150,10 50,230 250,230" />
+                <polygon class="parte-arbol" points="150,70 10,315 300,315" />
+                <polygon id="estrella" fill="#aaafff"
+                    points="150,5 158,25 180,25 162,38 168,58 150,45 132,58 138,38 120,25 142,25" />
+            </svg>
+        </div>
+
+    </main>
+    <footer>
+
+    </footer>
+
+</body>
+<script>
+    const listaRegalos = [
+        "🎁", "🎀", "🛍️", "🧰", "🪀", "🐧",
+    ]
+
+    document.querySelector("#arbol-box").addEventListener('click', function (event) {
+        const l = document.createElement('img');
+        let num = 0;
+        num = Math.floor(Math.random() * 6);;
+        l.textContent = listaRegalos[num];
+
+
+
+        document.querySelector("footer").appendChild(l);
+    });
+
+      document.querySelector("span").addEventListener('click', function (event) {
+        const l = document.createElement('span');
+        let num = 0;
+        num = Math.floor(Math.random() * 6);;
+        l.textContent = listaRegalos[num];
+
+
+
+        document.querySelector("footer").appendChild(l);
+    });
+
+    document.addEventListener('mousemove', function (event) {
+
+    });
+</script>
+<style>
+    #arbol-box {
+        display: inline-block;
+        cursor: pointer;
+        margin: 20px;
+    }
+
+    .parte-arbol {
+        fill: #166534;
+        transition: fill 0.3s;
+    }
+
+    .span {
+        font-size: large;
+    }
+</style>
+
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <ul>
+        <li id="li1">pulsa aquí</li>
+        <li id="li2">pulsa aquí segundo li</li>
+    </ul>
+</body>
+<script>
+    document.querySelector('ul').addEventListener('click', function (event) {
+        console.log(this.nodeName);
+    });
+    document.querySelector('#li1').addEventListener('click', function (event) {
+        console.log("click en el li 1 "+this.nodeName);
+    });
+      document.querySelector('#li2').addEventListener('click', function (event) {
+        console.log("click en el li 2 "+this.nodeName);
+        event.stopPropagation();
+    });
+     document.querySelector('li').addEventListener('mousemove', function (event) {
+        console.log(event.clientX+" "+event.clientY);
+    });
+</script>
+
+</html>
