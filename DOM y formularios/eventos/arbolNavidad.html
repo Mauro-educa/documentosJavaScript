@@ -25,40 +25,51 @@
 </body>
 <script>
     const listaRegalos = [
-        "🎁", "🎀", "🛍️", "🧰", "🪀", "🐧",
+        "regalo.png", "arbol.png",
     ]
 
-    document.querySelector("#arbol-box").addEventListener('click', function (event) {
+    document.querySelector("#arbol-box").addEventListener('click',  (event)=> {
         const l = document.createElement('img');
         let num = 0;
-        num = Math.floor(Math.random() * 6);;
-        l.textContent = listaRegalos[num];
+        num = Math.floor(Math.random() * 2);
+        l.setAttribute("src",listaRegalos[num]);
 
-
-
+         estilo = `
+        position: relative;
+      
+        width: 100px;
+        heith: 100px;  `;
+        l.setAttribute("style", estilo);
         document.querySelector("footer").appendChild(l);
-    });
 
-      document.querySelector("span").addEventListener('click', function (event) {
-        const l = document.createElement('span');
+
+    });
+      document.querySelector("img").addEventListener('click', function (event) {
+        const l = document.Element('img');
         let num = 0;
-        num = Math.floor(Math.random() * 6);;
-        l.textContent = listaRegalos[num];
+        num = Math.floor(Math.random() * 2);
+        l.setAttribute("src",listaRegalos[num]);
 
-
-
+         estilo = `
+        position: relative;
+      
+        width: 100px;
+        heith: 100px;  `;
+        l.setAttribute("style", estilo);
         document.querySelector("footer").appendChild(l);
-    });
 
-    document.addEventListener('mousemove', function (event) {
 
     });
+
+
+
 </script>
 <style>
     #arbol-box {
         display: inline-block;
         cursor: pointer;
         margin: 20px;
+        align-self: center;
     }
 
     .parte-arbol {
@@ -68,6 +79,10 @@
 
     .span {
         font-size: large;
+    }
+    .img{
+        width: 100px;
+        height: 100px;
     }
 </style>
 
